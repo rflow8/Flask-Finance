@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div content="width=device-width, initial-scale=1.0">
+  <canvas id="sCategory"></canvas>
+  <canvas id="sCategoryPie"></canvas>
+  <canvas id="topExpenses"></canvas>
+  <canvas id="spendingMonth"></canvas>
+</div>
+
+<script src="{{ url_for('static', filename='js/chart.umd.js')}}"></script>
+
+<script>
+  const labels = JSON.parse('{{ labels | tojson}}');
+  const data = JSON.parse('{{ data | tojson}}');
+  const ctx = document.getElementById('sCategory');
+
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'Spending by category',
+        data: data,
+        borderWidth: 1
+      }]
+    },
+    options: {
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+
+  const labels_pie = JSON.parse('{{ labels | tojson}}');
+  const data_pie = JSON.parse('{{ data | tojson}}');
+  const scp = document.getElementById('sCategoryPie');
+  new Chart(scp, {
+    type: 'pie',
+    data: {
+      labels: labels_pie,
+      datasets: [{
+        label: 'Spending by Category',
+        data: data_pie,
+        borderWidth: 1
+      }]
+    },
+    options: {
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+
+  const labels2 = JSON.parse('{{ labels2 | tojson}}');
+  const data2 = JSON.parse('{{ data2 | tojson}}');
+  const t5ep = document.getElementById('topExpenses');
+  new Chart(t5ep, {
+    type: 'pie',
+    data: {
+      labels: labels2,
+      datasets: [{
+        label: 'Top 5 expenses',
+        data: data2,
+        borderWidth: 1
+      }]
+    },
+    options: {
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+
+  const labels3 = JSON.parse('{{ ts_month | tojson}}');
+  const data3 = JSON.parse('{{ ts_amount | tojson}}');
+  const labels4 = JSON.parse('{{ te_month | tojson}}');
+  const data4 = JSON.parse('{{ te_amount | tojson}}');
+  const tsl = document.getElementById('spendingMonth');
+  new Chart(tsl, {
+    type: 'line',
+    data: {
+      labels: labels3,
+      datasets: [{
+        label: 'Spending by month',
+        data: data3,
+        borderColor: 'red',
+        borderWidth: 1
+      },
+      {
+        label: 'Earning by month',
+        data: data4,
+        borderColor: 'blue',
+        borderWidth: 1
+      }]
+    },
+    options: {
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+</script>
+{% endblock %}
